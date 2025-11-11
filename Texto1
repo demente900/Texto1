@@ -1,0 +1,81 @@
+local P=game:GetService("Jugadores")
+
+local S=game:GetService("StarterGui")
+
+local pl=P.LocalPlayer
+
+local g=pl:WaitForChild("PlayerGui")
+
+local menuItems={{"Auto-Farm Delivery"},{"Auto-Farm Farmatodo"},{"Información"},{"Créditos"}}
+
+local gui=Instance.new("ScreenGui",g) gui.Name="Demente"
+
+función local F(p,a,s,c,r) local f=Instance.new("Frame",p) f.AnchorPoint=Vector2.new(0.5,0.5) f.Position=pcall and p or a f.Size=s f.BackgroundColor3=c if r then Instance.new("UICorner",f).CornerRadius=UDim.new(0,18) end return f end
+
+local root=Instance.new("Frame",gui) root.AnchorPoint=Vector2.new(0.5,0.5) root.Position=UDim2.new(0.5,0,0.5,0) root.Size=UDim2.new(0,400,0,240) root.BackgroundColor3=Color3.fromRGB(25,25,25) Instance.new("UICorner",root).CornerRadius=UDim.new(0,18)
+
+local head=Instance.new("Frame",root) head.BackgroundTransparency=1 head.Position=UDim2.new(0.13,0,0.07,0) head.Size=UDim2.new(0.5,0,0,35)
+
+local t=Instance.new("TextLabel",head) t.BackgroundTransparency=1 t.Text="🕷️ OpreHub" t.Font=Enum.Font.GothamBold t.TextSize=20 t.TextColor3=Color3.fromRGB(255,255,255) t.Position=UDim2.new(0,0,0,2) t.TextXAlignment=Enum.TextXAlignment.Left
+
+local tr=Instance.new("Frame",root) tr.BackgroundTransparency=1 tr.AnchorPoint=Vector2.new(1,0) tr.Position=UDim2.new(0.97,0,0.07,0) tr.Size=UDim2.new(0,140,0,35)
+
+local w=Instance.new("TextLabel",tr) w.BackgroundTransparency=1 w.Text="Bienvenido,\n"..pl.Name w.Font=Enum.Font.Gotham w.TextSize=14 w.TextColor3=Color3.new(1,1,1) w.Size=UDim2.new(1,-40,1,0) w.TextXAlignment=Enum.TextXAlignment.Right w.TextYAlignment=Enum.TextYAlignment.Center
+
+local av=Instance.new("ImageLabel",tr) av.Size=UDim2.new(0,30,0,30) av.AnchorPoint=Vector2.new(1,0.5) av.Position=UDim2.new(1,0,0.5,0) av.ScaleType=Enum.ScaleType.Crop av.BackgroundColor3=Color3.fromRGB(200,200,200) Instance.new("UICorner",av).CornerRadius=UDim.new(1,0)
+
+tarea.generar(función() local c,ok=P:ObtenerMiniaturaUsuarioAsync(pl.UserId,Enum.ThumbnailType.HeadShot,Enum.ThumbnailSize.Size100x100) if ok then av.Image=c end end)
+
+local menu=Instance.new("Frame",root) menu.BackgroundTransparency=1 menu.Position=UDim2.new(0.08,0,0.2,0) menu.Size=UDim2.new(0.84,0,0.7,0) Instance.new("UIListLayout",menu).Padding=UDim.new(0,6)
+
+función local subFrame(h,b)
+
+ local f = Instance.new("Frame", gui) f.Size = UDim2.new(0, 400, 0, 240) f.AnchorPoint = Vector2.new(0.5, 0.5) f.Position = UDim2.new(0.5, 0, 0.5, 0) f.BackgroundColor3 = Color3.fromRGB(25, 25, 25) Instance.new("UICorner", f).CornerRadius = UDim.new(0, 18) f.Visible = false
+
+ local H=Instance.new("TextLabel",f) H.BackgroundTransparency=1 H.Text=h H.Font=Enum.Font.GothamBold H.TextSize=22 H.TextColor3=Color3.new(1,1,1) H.Position=UDim2.new(0.05,0,0.1,0) H.TextXAlignment=Enum.TextXAlignment.Left
+
+ local B=Instance.new("TextLabel",f) B.BackgroundTransparency=1 B.Text=b B.Font=Enum.Font.Gotham B.TextSize=16 B.TextColor3=Color3.new(1,1,1) B.TextWrapped=true B.Position=UDim2.new(0.05,0,0.25,0) B.Size=UDim2.new(0.9,0,0.5,0) B.TextXAlignment=Enum.TextXAlignment.Left B.TextYAlignment=Enum.TextYAlignment.Top
+
+ local back=Instance.new("TextButton",f) back.Text="<- Volver" back.Font=Enum.Font.GothamBold back.TextSize=16 back.TextColor3=Color3.new(1,1,1) back.Position=UDim2.new(0.05,0,0.85,0) back.Size=UDim2.new(0,100,0,30) back.BackgroundColor3=Color3.fromRGB(40,40,40) Instance.new("UICorner",back).CornerRadius=UDim.new(0,10)
+
+ atrás.ClicBotónRatón1:Conectar(función() f:Destruir() raíz.Visible=verdadero fin)
+
+ devolver f fin
+
+Información localF,credF
+
+función local notificar(m) pcall(función() S:SetCore("Enviar notificación",{Título="🕷️ OpreHub",Texto=m,Duration=2}) fin) fin
+
+para i,v en ipairs(menuItems) hacer
+
+ fila local=Instancia.nueva("Marco",menú) fila.TransparenciaFondo=1 fila.Tamaño=UDim2.nueva(1,0,0,26)
+
+ local btn=Instance.new("TextButton",row) btn.BackgroundTransparency=1 btn.Text="🕸️ "..v[1] btn.Font=Enum.Font.GothamSemibold btn.TextSize=17 btn.TextColor3=Color3.new(1,1,1) btn.Size=UDim2.new(1,0,1,0) btn.TextXAlignment=Enum.TextXAlignment.Left btn.AutoButtonColor=false
+
+ btn.MouseEnter:Connect(function() btn.TextColor3=Color3.fromRGB(200,200,200) end) btn.MouseLeave:Connect(function() btn.TextColor3=Color3.new(1,1,1) end)
+
+ btn.MouseButton1Click:Conectar(función()
+
+  Si v[1]=="Entrega automática en granjas" entonces
+
+   notificar("Ejecutando script...") tarea.esperar(1) raíz.Visible=falso cargarcadena(juego:HttpGet("https://pastefy.app/jhwrlmPU/raw"))()
+
+  elseif v[1]=="Auto-Farm Farmatodo" entonces
+
+   notificar("🕸️ Próximamente...")
+
+  elseif v[1]=="Información" entonces
+
+   root.Visible=false infoF=subFrame("Información","Este script es para VeneYork. No me hago responsable de lo que les pase. Si alguien del equipo de VeneYork me pide que deje de actualizarlo, lo haré sin problema.")
+
+   infoF.Visible=true
+
+  elseif v[1]=="Créditos" entonces
+
+   root.Visible=false credF=subFrame("Créditos","Desarrollado por Demente (OpresorDev).") credF.Visible=true
+
+  fin
+
+ fin)
+
+fin
